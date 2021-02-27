@@ -26,7 +26,7 @@ class Data_Migration extends Plugin {
 		//
 	}
 
-	function data_import($args) {
+	function data_import(array $args) {
 		$user = $args["data_user"];
 		$input_file = $args["data_import"];
 
@@ -94,7 +94,7 @@ class Data_Migration extends Plugin {
 		}
 	}
 
-	function data_export($args) {
+	function data_export(array $args) {
 		$user = $args["data_user"];
 		$output_file = $args["data_export"];
 		$only_marked = isset($args["data_only_marked"]);
@@ -167,7 +167,7 @@ class Data_Migration extends Plugin {
 		}
 	}
 
-	private function get_export_batch($owner_uid, $offset, $batch_size, $only_marked)	{
+	private function get_export_batch(int $owner_uid, int $offset, int $batch_size, bool $only_marked)	{
 		$rv = [];
 
 		Debug::log("processing articles, offset: $offset");
@@ -218,13 +218,30 @@ class Data_Migration extends Plugin {
 		return $rv;
 	}
 
-	private function import_article_batch($owner_uid, $articles) {
+	private function convert_guid(string $guid, int $owner_uid) {
+		if (strpos($guid, 'SHA1:') === 0) {
+			return $guid; // legacy format
+		} else {
+			$obj = json_decode($guid, true);
+
+			if ($obj && $obj["ver"] == 2) {
+				$obj["uid"] = $owner_uid;
+				return json_encode($obj);
+			} else {
+				return $guid;
+			}
+		}
+	}
+
+	private function import_article_batch(int $owner_uid, array $articles) {
 		$total_imported = 0;
 		$total_feeds_created = 0;
 
 		foreach ($articles as $article) {
 
 			$this->pdo->beginTransaction();
+
+			$article["guid"] = $this->convert_guid($article["guid"], $owner_uid);
 
 			$sth = $this->pdo->prepare("SELECT id FROM ttrss_entries WHERE guid = ?");
 			$sth->execute([$article['guid']]);
