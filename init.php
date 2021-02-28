@@ -206,6 +206,9 @@ class Data_Migration extends Plugin {
 
 		while ($row = $sth->fetch(PDO::FETCH_ASSOC)) {
 
+			// deal with mysql string literal uid
+			$row["guid"] = $this->convert_guid($row["guid"], $owner_uid);
+
 			foreach ($row as $k => $v) {
 				if (is_bool($v)) {
 					$row[$k] = (int)$v;
