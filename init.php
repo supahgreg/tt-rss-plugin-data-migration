@@ -11,7 +11,7 @@ class Data_Migration extends Plugin {
 	}
 
 	function about() {
-		return array(1.0,
+		return array(null,
 			"Migrates user articles using neutral format",
 			"fox",
 			true,
