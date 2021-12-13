@@ -48,6 +48,11 @@ class Data_Migration extends Plugin {
 			exit(1);
 		}
 
+		if (!class_exists(ZipArchive::class)) {
+			Debug::log("error: seems like zip extension for your php installation is missing");
+			exit(1);
+		}
+
 		$sth = $this->pdo->prepare("SELECT id FROM ttrss_users WHERE login = ?");
 		$sth->execute([$user]);
 
