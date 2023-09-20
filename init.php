@@ -103,7 +103,7 @@ class Data_Migration extends Plugin {
 
 						} else {
 							Debug::log("batch has incorrect schema format version (expected: " .
-							Config::SCHEMA_VERSION . ", got: " . $batch["schema-version"]);
+								Config::SCHEMA_VERSION . ", got: " . $batch["schema-version"]);
 						}
 					} else {
 						Debug::log("batch has incorrect data format version (expected: " .
