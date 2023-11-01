@@ -10,7 +10,7 @@ Plugin is in development, I suggest testing your import first on a separate test
 
 ### Using the plugin
 
-1. Git checkout to ``plugins.local/data_migration``
+1. Use plugin installer in preferences or git checkout manually to ``plugins.local/data_migration``
 2. Enable plugin in ``config.php`` by adding ``data_migration`` to ``PLUGINS`` directive
 3. Plugin-specific options should appear in ``update.php`` help output (``php ./update.php --help``)
 
