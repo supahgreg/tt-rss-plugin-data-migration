@@ -16,7 +16,7 @@ class Data_Migration extends Plugin {
 			"Migrates user articles using neutral format",
 			"fox",
 			true,
-			"https://dev.tt-rss.org/fox/ttrss-data-migration/wiki");
+			"https://gitlab.tt-rss.org/tt-rss/plugins/ttrss-data-migration/-/wikis/home");
 	}
 
 	/**
